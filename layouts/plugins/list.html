@@ -1,0 +1,31 @@
+{{ define "main" }}
+<div class="kp-docs">
+  {{ partial "docs-sidebar.html" . }}
+  <main class="kp-docs__main">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="kp-prose">{{ . }}</div>{{ end }}
+
+    <div class="kp-cards kp-cards--list">
+      {{ range .Pages.ByWeight }}{{ partial "plugin-card.html" . }}{{ end }}
+    </div>
+
+    <h2>At a glance</h2>
+    <div class="kp-table-wrap">
+    <table class="kp-table">
+      <thead><tr><th>Plugin</th><th>Version</th><th>Status</th><th>Updated</th><th>Changelog</th></tr></thead>
+      <tbody>
+        {{ range .Pages.ByWeight }}
+        <tr>
+          <td><a href="{{ .RelPermalink }}">{{ .Title }}</a></td>
+          <td>{{ with .Params.version }}v{{ . }}{{ else }}—{{ end }}</td>
+          <td>{{ with .Params.status }}{{ partial "status-badge.html" . }}{{ end }}</td>
+          <td>{{ .Lastmod.Format "2 Jan 2006" }}</td>
+          <td><a href="{{ with .Params.changelogUrl }}{{ . }}{{ else }}{{ .RelPermalink }}#changelog{{ end }}">View</a></td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+    </div>
+  </main>
+</div>
+{{ end }}

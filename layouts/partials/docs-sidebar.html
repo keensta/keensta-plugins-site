@@ -1,0 +1,28 @@
+{{/* Left-hand docs navigation: every plugin + the legal pages. */}}
+{{ $current := . }}
+<aside class="kp-sidebar">
+  <div class="kp-sidebar__group">
+    <a class="kp-sidebar__heading" href="/plugins/">Plugins</a>
+    <ul>
+      {{ range (where .Site.RegularPages "Section" "plugins").ByWeight }}
+      <li>
+        <a href="{{ .RelPermalink }}" class="{{ if eq .RelPermalink $current.RelPermalink }}active{{ end }}">
+          <span>{{ .Title }}</span>
+          {{ with .Params.version }}<small>v{{ . }}</small>{{ end }}
+        </a>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+  <div class="kp-sidebar__group">
+    <a class="kp-sidebar__heading" href="/legal/">Legal</a>
+    <ul>
+      {{ range (where .Site.RegularPages "Section" "legal").ByWeight }}
+      <li><a href="{{ .RelPermalink }}" class="{{ if eq .RelPermalink $current.RelPermalink }}active{{ end }}">{{ .Title }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+  <div class="kp-sidebar__group">
+    <ul><li><a href="/contact/">Contact</a></li></ul>
+  </div>
+</aside>

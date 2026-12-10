@@ -1,0 +1,3 @@
+{{/* Coloured status pill. Accepts: stable, beta, alpha, testing, wip, deprecated */}}
+{{ $s := lower . }}
+<span class="kp-status kp-status--{{ $s }}">{{ . }}</span>

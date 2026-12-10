@@ -1,0 +1,63 @@
+{{ define "main" }}
+<div class="kp-docs">
+  {{ partial "docs-sidebar.html" . }}
+  <main class="kp-docs__main">
+    <div class="kp-title-row">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.version }}<span class="kp-badge kp-badge--lg">v{{ . }}</span>{{ end }}
+      {{ with .Params.status }}{{ partial "status-badge.html" . }}{{ end }}
+    </div>
+    {{ with .Description }}<p class="kp-lead">{{ . }}</p>{{ end }}
+
+    {{/* ---- Info box built from the front matter ---- */}}
+    <div class="kp-infobox">
+      <dl>
+        {{ with .Params.version }}<dt>Version</dt><dd>v{{ . }}</dd>{{ end }}
+        {{ with .Params.platform }}<dt>Platform</dt><dd>{{ . }}</dd>{{ end }}
+        <dt>Last updated</dt><dd>{{ .Lastmod.Format "2 January 2006" }}</dd>
+        {{ with .Params.requires }}<dt>Requires</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+        {{ with .Params.permissions }}<dt>Permissions</dt><dd>{{ range $i, $p := . }}{{ if $i }}, {{ end }}<code>{{ $p }}</code>{{ end }}</dd>{{ end }}
+      </dl>
+      <div class="kp-infobox__links">
+        {{ with .Params.download }}<a class="kp-btn kp-btn--primary" href="{{ . }}">Download</a>{{ end }}
+        <a class="kp-btn" href="{{ with .Params.changelogUrl }}{{ . }}{{ else }}#changelog{{ end }}">Changelog</a>
+        {{ with .Params.source }}<a class="kp-btn" href="{{ . }}" target="_blank" rel="noopener">Source</a>{{ end }}
+        {{ with .Params.issues }}<a class="kp-btn" href="{{ . }}" target="_blank" rel="noopener">Report an issue</a>{{ end }}
+      </div>
+    </div>
+
+    {{ if and (ne .Params.toc false) (gt (len .TableOfContents) 40) }}
+    <details class="kp-toc" open>
+      <summary>On this page</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{ end }}
+
+    <article class="kp-prose">
+      {{ .Content }}
+    </article>
+
+    {{/* ---- Data usage, pulled from the "dataUsage" list in front matter ---- */}}
+    {{ with .Params.dataUsage }}
+    <section class="kp-prose">
+      <h2 id="data-usage">Data this plugin uses</h2>
+      <ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      <p class="kp-muted">Full details: <a href="/legal/privacy/">Privacy &amp; data usage</a>.</p>
+    </section>
+    {{ end }}
+
+    {{/* ---- Changelog, pulled from the "changelog" list in front matter ---- */}}
+    {{ with .Params.changelog }}
+    <section class="kp-prose kp-changelog">
+      <h2 id="changelog">Changelog</h2>
+      {{ range . }}
+      <div class="kp-changelog__entry">
+        <h3>v{{ .version }} {{ with .date }}<small>— {{ (time .).Format "2 Jan 2006" }}</small>{{ end }}</h3>
+        <ul>{{ range .changes }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      </div>
+      {{ end }}
+    </section>
+    {{ end }}
+  </main>
+</div>
+{{ end }}

@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="kp-docs">
+  {{ partial "docs-sidebar.html" . }}
+  <main class="kp-docs__main">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="kp-prose">{{ . }}</div>{{ end }}
+    <ul class="kp-linklist">
+      {{ range .Pages.ByWeight }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }} — <span class="kp-muted">{{ . }}</span>{{ end }}</li>
+      {{ end }}
+    </ul>
+  </main>
+</div>
+{{ end }}

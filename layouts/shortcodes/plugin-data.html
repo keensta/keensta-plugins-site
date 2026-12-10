@@ -1,0 +1,11 @@
+{{/* Usage in any .md file:  {{< plugin-data >}}
+     Lists every plugin and the "dataUsage" lines from its front matter,
+     so the privacy page stays in sync with the plugin pages automatically. */}}
+{{ range (where .Site.RegularPages "Section" "plugins").ByWeight }}
+<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+{{ with .Params.dataUsage }}
+<ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+{{ else }}
+<p>This plugin does not send any data off your computer.</p>
+{{ end }}
+{{ end }}

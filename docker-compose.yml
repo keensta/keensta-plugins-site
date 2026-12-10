@@ -1,0 +1,8 @@
+services:
+  website:
+    build: .
+    image: keensta-plugins-site:latest
+    container_name: keensta_plugins_site
+    restart: unless-stopped
+    ports:
+      - "8090:80"   # host port 8090 -> nginx. Cloudflare Tunnel points at 192.168.1.172:8090

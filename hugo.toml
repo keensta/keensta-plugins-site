@@ -1,0 +1,113 @@
+# =====================================================================
+#  SITE SETTINGS  —  edit the values in this file to change site-wide
+#  things like the title, logo text, menu, footer and social links.
+#  Page text lives in the /content folder (see EDITING.md).
+# =====================================================================
+
+baseURL      = "https://keensta-plugins.fyi/"
+title        = "Keensta's Plugins"
+locale       = "en-gb"
+theme        = "hello-friend-ng"
+
+enableRobotsTXT = true
+enableEmoji     = true
+canonifyURLs    = false
+
+# We don't use blog tags/categories, so switch those pages off.
+disableKinds = ["taxonomy", "term"]
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel   = 3
+  [markup.goldmark.renderer]
+    unsafe = true          # allows small bits of HTML inside .md files
+  [markup.highlight]
+    style = "monokai"
+
+[params]
+  # Text under the big title on the homepage
+  homeSubtitle = "Plugins for RuneScape 3 — docs, versions and changelogs."
+  description  = "Documentation, versions and changelogs for Keensta's RuneScape plugins."
+  keywords     = "runescape, rs3, plugins, keensta"
+
+  enableThemeToggle    = true     # light/dark switch in the header
+  enableSharingButtons = false
+  enableReadingTime    = false
+  enableGlobalLanguageMenu = false
+  disableReadOtherPosts = true
+
+  # Optional homepage background image (put the file in /static/img/)
+  # backgroundImage = "/img/background.jpg"
+
+  # Optional round picture above the homepage title (put it in /static/img/)
+  # [params.portrait]
+  #   path     = "/img/avatar.png"
+  #   alt      = "Keensta"
+  #   maxWidth = "120px"
+
+  [params.author]
+    name = "Keensta"
+
+  [params.logo]
+    logoMark     = ">"
+    logoText     = "keensta-plugins"
+    logoHomeLink = "/"
+
+  [params.footer]
+    trademark = 2026
+    author    = true
+    copyright = false
+    rss       = false
+    bottomText = [
+      "<a href=\"/legal/terms/\">Terms</a>",
+      "<a href=\"/legal/privacy/\">Privacy &amp; data</a>",
+      "<a href=\"/contact/\">Contact</a>",
+      "Not affiliated with Jagex Ltd."
+    ]
+
+  [params.favicon.color]
+    mask          = "#1b1c1d"
+    msapplication = "#1b1c1d"
+    theme         = "#1b1c1d"
+
+  # ---- Social icons (shown on the homepage). Delete any you don't want. ----
+  [[params.social]]
+    name = "github"
+    url  = "https://github.com/keensta"
+
+  [[params.social]]
+    name = "email"
+    url  = "mailto:keensta@hotmail.co.uk"
+
+# ---- Top menu --------------------------------------------------------
+# The theme sorts menu items by "identifier" alphabetically,
+# so the number prefix controls the order.
+[menu]
+  [[menu.main]]
+    identifier = "1-plugins"
+    name       = "Plugins"
+    url        = "/plugins/"
+
+  [[menu.main]]
+    identifier  = "2-legal"
+    name        = "Legal"
+    url         = "/legal/"
+    hasChildren = true
+
+  [[menu.main]]
+    identifier = "2a-terms"
+    name       = "Terms of Service"
+    url        = "/legal/terms/"
+    parent     = "2-legal"
+
+  [[menu.main]]
+    identifier = "2b-privacy"
+    name       = "Privacy & Data"
+    url        = "/legal/privacy/"
+    parent     = "2-legal"
+
+  [[menu.main]]
+    identifier = "3-contact"
+    name       = "Contact"
+    url        = "/contact/"

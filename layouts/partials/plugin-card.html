@@ -1,0 +1,12 @@
+{{/* A small card for one plugin. Used on the homepage and the /plugins/ index. */}}
+<a class="kp-card" href="{{ .RelPermalink }}">
+  <div class="kp-card__top">
+    <span class="kp-card__title">{{ .Title }}</span>
+    {{ with .Params.version }}<span class="kp-badge">v{{ . }}</span>{{ end }}
+  </div>
+  {{ with .Description }}<p class="kp-card__summary">{{ . }}</p>{{ end }}
+  <div class="kp-card__meta">
+    {{ with .Params.status }}{{ partial "status-badge.html" . }}{{ end }}
+    {{ with .Params.platform }}<span>{{ . }}</span>{{ end }}
+  </div>
+</a>

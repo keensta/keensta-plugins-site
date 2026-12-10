@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="kp-docs">
+  {{ partial "docs-sidebar.html" . }}
+  <main class="kp-docs__main">
+    <h1>{{ .Title }}</h1>
+    <p class="kp-muted">Last updated: {{ .Lastmod.Format "2 January 2006" }}</p>
+    {{ if and (ne .Params.toc false) (gt (len .TableOfContents) 40) }}
+    <details class="kp-toc">
+      <summary>On this page</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{ end }}
+    <article class="kp-prose">{{ .Content }}</article>
+  </main>
+</div>
+{{ end }}

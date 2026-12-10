@@ -1,0 +1,42 @@
+{{ define "body" }}
+    <body class="{{ if .Site.Params.backgroundImage }} background-image" style="background-image: url('{{ .Site.Params.backgroundImage }}');" {{ else }}"{{ end }}>
+{{ end }}
+
+{{ define "main" }}
+<div class="content-center">
+  <main class="home">
+    <div class="home-hero">
+      {{ if .Site.Params.Portrait.Path }}
+        <img src="{{ .Site.Params.Portrait.Path }}" class="circle" alt="{{ .Site.Params.Portrait.Alt }}" style="max-width:{{ .Site.Params.Portrait.MaxWidth }}" />
+      {{ end }}
+
+      <h1>{{ with .Params.heading }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}</h1>
+      {{ partial "subtitle.html" . }}
+
+      {{ with .Content }}<div class="home-intro">{{ . }}</div>{{ end }}
+
+      {{ with .Params.buttons }}
+      <div class="home-buttons">
+        {{ range . }}
+          <a class="kp-btn {{ if .primary }}kp-btn--primary{{ end }}" href="{{ .url }}">{{ .label }}</a>
+        {{ end }}
+      </div>
+      {{ end }}
+
+      {{- with .Site.Params.social }}
+        <div>{{ partial "social-icons.html" . }}</div>
+      {{- end }}
+    </div>
+
+    {{ $plugins := where (where .Site.RegularPages "Section" "plugins") "Params.featured" true }}
+    {{ with $plugins }}
+    <section class="home-featured">
+      <h2>{{ with $.Params.featuredHeading }}{{ . }}{{ else }}Featured plugins{{ end }}</h2>
+      <div class="kp-cards">
+        {{ range .ByWeight }}{{ partial "plugin-card.html" . }}{{ end }}
+      </div>
+    </section>
+    {{ end }}
+  </main>
+</div>
+{{ end }}

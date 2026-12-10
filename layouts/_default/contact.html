@@ -1,0 +1,26 @@
+{{ define "main" }}
+<div class="content">
+  <main class="kp-page">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="kp-lead">{{ . }}</p>{{ end }}
+
+    {{ with .Params.methods }}
+    <div class="kp-contact">
+      {{ range . }}
+      <div class="kp-contact__item">
+        <div class="kp-contact__label">{{ .label }}</div>
+        {{ if .url }}
+          <a class="kp-contact__value" href="{{ .url }}" {{ if hasPrefix .url "http" }}target="_blank" rel="noopener"{{ end }}>{{ .value }}</a>
+        {{ else }}
+          <div class="kp-contact__value">{{ .value }}</div>
+        {{ end }}
+        {{ with .note }}<div class="kp-muted">{{ . }}</div>{{ end }}
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    <article class="kp-prose">{{ .Content }}</article>
+  </main>
+</div>
+{{ end }}

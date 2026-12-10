@@ -1,0 +1,4 @@
+public
+resources/_gen
+.git
+.hugo_build.lock
