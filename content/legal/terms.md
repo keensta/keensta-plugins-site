@@ -17,9 +17,8 @@ use the plugins.
 
 ## 2. Not affiliated with Jagex
 
-These plugins are fan-made and are not made, endorsed or supported by Jagex Ltd.
-RuneScape is a trademark of Jagex Ltd. You are responsible for making sure
-your use of any third-party client or plugin follows Jagex's own rules.
+These plugins are fan made and are not made by Jagex Ltd.
+RuneScape is a trademark of Jagex Ltd. 
 
 ## 3. Using the plugins
 
@@ -31,7 +30,7 @@ your use of any third-party client or plugin follows Jagex's own rules.
 
 ## 4. Trades between players
 
-Where a plugin helps players arrange trades, the trade itself happens in-game
+Where a plugin helps players arrange trades, the trade itself happens in game
 between you and the other player. I'm not a party to it and can't reverse,
 refund or guarantee any trade.
 
@@ -43,14 +42,9 @@ the top of the page shows when they last changed.
 
 ## 6. Liability
 
-As far as the law allows, I'm not liable for any loss arising from using the
-plugins — including lost in-game items, gold or account actions taken by Jagex.
-Nothing in these terms limits liability that can't be limited under UK law.
+I'm not liable for any loss arising from using the plugins, including lost in-game items, 
+gold or account actions taken by Jagex.
 
-## 7. Governing law
-
-These terms are governed by the laws of England and Wales.
-
-## 8. Contact
+## 7. Contact
 
 Questions about these terms? See the [contact page](/contact/).

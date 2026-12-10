@@ -38,6 +38,10 @@ changelog:
       - "Secret key can be copied between PCs from the settings panel."
 ---
 
+# WIP 
+
+This page is currently a work in progress and changelog and details below are incorrect.
+
 ## What it does
 
 POF Trading Post lets you list Player Owned Farm animals you want to sell,

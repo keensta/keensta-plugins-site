@@ -17,7 +17,7 @@ based in the UK). You can reach me via the [contact page](/contact/).
 ## The short version
 
 - I only collect what a plugin needs to work.
-- I don't sell your data, show ads, or use third-party tracking.
+- I don't sell your data, show ads, or use third party tracking.
 - Plugins that don't talk to a server send nothing off your computer.
 - You can ask for your data to be deleted at any time.
 
@@ -35,8 +35,8 @@ the service from attacks. This website itself sets no cookies and uses no analyt
 
 - Listings, offers and trades are kept while they're active, plus a short period
   afterwards so both players can see their trade history.
-- If an account is inactive for 12 months, its data may be deleted.
-- Server logs (which can include IP addresses) are kept for up to 30 days.
+- If an account is inactive for 2 months, its data will be deleted.
+- Server logs (which can include IP addresses) are kept for up to 60 days.
 
 ## Legal basis
 
@@ -46,9 +46,8 @@ I process this data because it's needed to provide the feature you chose to use
 ## Your rights
 
 You can ask me to show you, correct or delete the data I hold about you. Send your
-request through the [contact page](/contact/) and include your secret key or
-in-game name so I can find your data. If you're unhappy with how your data is
-handled you can complain to the Information Commissioner's Office (ico.org.uk).
+request through the [contact page](/contact/) and include in game name so I can find your data, I may request additional proof if necessary. 
+If you're unhappy with how your data is handled you can complain to the Information Commissioner's Office (ico.org.uk).
 
 ## Changes
 
