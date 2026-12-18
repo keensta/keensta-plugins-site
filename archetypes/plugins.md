@@ -2,8 +2,8 @@
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 description: ""
 version: "0.1.0"
-status: "wip"              # stable | beta | alpha | testing | wip | deprecated
-platform: "Bolt Launcher"
+status: "wip"              # stable | beta | alpha | testing | wip | deprecated | submitted
+#platform: "Bolt Launcher"
 lastmod: {{ now.Format "2006-01-02" }}
 weight: 10
 featured: false
