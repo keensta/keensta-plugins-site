@@ -2,6 +2,7 @@ services:
   website:
     build: .
     image: keensta-plugins-site:latest
+    pull_policy: build   # always build from the Dockerfile, never pull
     container_name: keensta_plugins_site
     restart: unless-stopped
     ports:
