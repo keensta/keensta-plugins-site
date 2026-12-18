@@ -11,6 +11,8 @@ buttons:
   - label: "Contact"
     url: "/contact/"
 
+lastmod: 18 Dec 2026
+
 # Heading above the plugin cards. Plugins appear here when they have
 # "featured: true" in their own .md file.
 featuredHeading: "Featured plugins"

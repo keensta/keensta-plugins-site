@@ -8,7 +8,6 @@ title: "POF Trading Post"
 description: "Buy, sell and trade Player-Owned Farm animals with other players, right from the game client."
 version: "0.0.1"
 status: "wip"          # stable | beta | alpha | testing | wip | deprecated
-# platform: "Bolt Launcher"
 lastmod: 2026-12-09        # "Last updated" date shown on the page
 weight: 1                  # order in lists (1 = first)
 featured: true             # show on the homepage?

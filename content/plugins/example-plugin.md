@@ -6,11 +6,10 @@ title: "Example Plugin"
 description: "A placeholder description bla bla"
 version: "0.1.0"
 status: "submitted"
-#platform: "Bolt Launcher"
 lastmod: 2026-12-10
 weight: 99
 featured: false
-#draft: true               # set to true to hide the page from the live site
+draft: true               # set to true to hide the page from the live site
 
 download: ""
 source: ""

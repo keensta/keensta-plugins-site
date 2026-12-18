@@ -13,7 +13,6 @@
     <div class="kp-infobox">
       <dl>
         {{ with .Params.version }}<dt>Version</dt><dd>v{{ . }}</dd>{{ end }}
-        {{ with .Params.platform }}<dt>Platform</dt><dd>{{ . }}</dd>{{ end }}
         <dt>Last updated</dt><dd>{{ .Lastmod.Format "2 January 2006" }}</dd>
         {{ with .Params.requires }}<dt>Requires</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
         {{ with .Params.permissions }}<dt>Permissions</dt><dd>{{ range $i, $p := . }}{{ if $i }}, {{ end }}<code>{{ $p }}</code>{{ end }}</dd>{{ end }}
