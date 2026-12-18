@@ -3,14 +3,14 @@
 # and change the details. Or delete it once you have your own pages.
 
 title: "Example Plugin"
-description: "A placeholder showing every field you can use. Delete or replace me."
+description: "A placeholder description bla bla"
 version: "0.1.0"
-status: "wip"
-platform: "Bolt Launcher"
+status: "submitted"
+#platform: "Bolt Launcher"
 lastmod: 2026-12-10
 weight: 99
 featured: false
-draft: true               # set to true to hide the page from the live site
+#draft: true               # set to true to hide the page from the live site
 
 download: ""
 source: ""
@@ -40,7 +40,7 @@ Describe the plugin in a sentence or two.
 
 ## Usage
 
-Explain how to use it. You can use **bold**, `code`, lists, tables and links.
+ You can use **bold**, `code`, lists, tables and links.
 
 To add a screenshot, put the image in `static/img/` and write:
 `![Screenshot](/img/my-screenshot.png)`

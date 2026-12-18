@@ -74,6 +74,7 @@ html[data-theme="light"] {
 .kp-status--alpha,
 .kp-status--wip        { background: #a855f733; color: #9b4de0; }
 .kp-status--deprecated { background: #ef444433; color: #e04444; }
+.kp-status--submitted { background: #ef444433; color: #dbe72d; }
 
 /* ---------- Homepage ---------- */
 .home { width: 100%; max-width: 900px; padding: 0 20px; }
