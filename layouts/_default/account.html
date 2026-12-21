@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{/* All the text shown at each stage is here. assets/js/account.js shows and hides the parts. */}}
+<div class="content">
+  <main class="kp-page" id="account" data-api="{{ .Site.Params.pofApiUrl }}">
+    <h1>{{ .Title }}</h1>
+    <p class="kp-lead">{{ .Description }}</p>
+
+    <noscript><p>This page needs JavaScript turned on.</p></noscript>
+    <p class="kp-notice" id="acc-message" role="status" hidden></p>
+    <p class="kp-muted" id="acc-loading">Loading…</p>
+
+    <section id="acc-login" hidden>
+      <p>Your Discord ID is saved with your keys so you can replace them later. Your email isn't requested.</p>
+      <a class="kp-btn kp-btn--primary" href="{{ .Site.Params.pofApiUrl }}/web/login">Log in with Discord</a>
+      <p class="kp-muted">Logging in sets a cookie that lasts 24 hours. See <a href="/legal/privacy/">Privacy &amp; Data</a>.</p>
+    </section>
+
+    <section id="acc-main" hidden>
+      <div class="kp-account__bar">
+        <span>Logged in as <strong id="acc-name"></strong></span>
+        <button class="kp-btn" id="acc-logout" type="button">Log out</button>
+      </div>
+
+      <div class="kp-newkey" id="acc-new" tabindex="-1" hidden>
+        <strong>Your new secret key</strong>
+        <code id="acc-key"></code>
+        <button class="kp-btn kp-btn--primary" id="acc-copy" type="button">Copy key</button>
+        <p>Copy it now, it won't be shown again. In game, open the plugin's settings, choose <strong>Show Secret Key</strong>, paste it in and press <strong>Set SecretKey</strong>. Don't share it.</p>
+      </div>
+
+      <h2>Secret keys <small class="kp-muted" id="acc-count"></small></h2>
+      <p>Use one key for each RuneScape account.</p>
+      <ul class="kp-keys" id="acc-keys"></ul>
+      <button class="kp-btn kp-btn--primary" id="acc-create" type="button">Create a key</button>
+
+      <details class="kp-toc" id="acc-link">
+        <summary>Already have a key from the plugin?</summary>
+        <p>Link it here to keep your listings. The key itself doesn't change.</p>
+        <form id="acc-link-form">
+          <label for="acc-link-key">Current secret key</label>
+          <input class="kp-input" id="acc-link-key" type="password" maxlength="40" autocomplete="off" required>
+          <button class="kp-btn" type="submit">Link key</button>
+        </form>
+      </details>
+    </section>
+  </main>
+</div>
+{{ with resources.Get "js/account.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{ end }}
+{{ end }}

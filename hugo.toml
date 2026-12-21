@@ -31,6 +31,9 @@ disableKinds = ["taxonomy", "term"]
   description  = "Documentation, versions and changelogs for Keensta's RuneScape plugins."
   keywords     = "runescape, rs3, plugins, keensta"
 
+  # Trading Post backend, used by the /account/ page
+  pofApiUrl = "https://pofapi.keensta-plugins.fyi"
+
   enableThemeToggle    = true     # light/dark switch in the header
   enableSharingButtons = false
   enableReadingTime    = false
@@ -111,3 +114,8 @@ disableKinds = ["taxonomy", "term"]
     identifier = "3-contact"
     name       = "Contact"
     url        = "/contact/"
+
+  [[menu.main]]
+    identifier = "4-account"
+    name       = "Account"
+    url        = "/account/"

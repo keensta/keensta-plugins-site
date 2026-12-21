@@ -223,3 +223,18 @@ html[data-theme="light"] {
 .kp-prose table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 1em 0; }
 .kp-prose th, .kp-prose td { padding: .55em .8em; border: 1px solid var(--kp-border); text-align: left; vertical-align: top; }
 .kp-prose th { background: var(--kp-bg-2); }
+
+/* ---------- Account page ---------- */
+/* The theme sets display on some elements, which would beat the hidden attribute. */
+#account [hidden] { display: none !important; }
+#account button { cursor: pointer; color: inherit; font-family: inherit; }
+#account .kp-btn--primary { background: var(--kp-accent); border-color: var(--kp-accent); }
+#acc-count { margin-left: .5em; }
+.kp-account__bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kp-notice { border-left: 3px solid var(--kp-accent); background: var(--kp-bg-2); padding: .6em 1em; border-radius: 0 8px 8px 0; }
+.kp-newkey { border: 2px solid var(--kp-accent); border-radius: 12px; background: var(--kp-bg-2); padding: 16px 20px; margin: 1.5em 0; }
+.kp-newkey code { display: block; margin: .6em 0; padding: .6em; background: var(--kp-code-bg); border-radius: 6px; overflow-wrap: anywhere; user-select: all; }
+.kp-newkey p { margin: .8em 0 0; }
+.kp-keys { list-style: none; margin: 1em 0; padding: 0; }
+.kp-keys li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--kp-border); }
+.kp-input { display: block; width: 100%; max-width: 400px; box-sizing: border-box; margin: .4em 0 .8em; padding: .5em .7em; font: inherit; color: inherit; background: var(--kp-bg-2); border: 1px solid var(--kp-border); border-radius: 8px; }

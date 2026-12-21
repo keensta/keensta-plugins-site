@@ -8,7 +8,7 @@ title: "POF Trading Post"
 description: "Buy, sell and trade Player-Owned Farm animals with other players, right from the game client."
 version: "0.0.1"
 status: "wip"          # stable | beta | alpha | testing | wip | deprecated
-lastmod: 2026-12-09        # "Last updated" date shown on the page
+lastmod: 2026-12-21        # "Last updated" date shown on the page
 weight: 1                  # order in lists (1 = first)
 featured: true             # show on the homepage?
 
@@ -23,7 +23,8 @@ permissions: ["trackingAccess", "httpAccess"]
 
 # What the plugin sends/stores. Shown on this page AND on the Privacy page.
 dataUsage:
-  - "A randomly generated **secret key**, used to identify you to the Trading Post API."
+  - "A randomly generated **secret key**, used to identify you to the Trading Post API. Only a hash of it is stored."
+  - "Your **Discord ID**, from logging in on this site to get a key. Never shown to other players."
   - "Your **listings and offers** (animal, traits, price) so other players can see them."
   - "Your **display name** — only shown to the other player once an offer is accepted."
 
@@ -53,6 +54,10 @@ trade is agreed.
 2. Install the **Prettyui** dependency if it didn't auto install.
 3. Head to the settings page found in the Plugin Hub Manage section
   and enable `trackingAccess` and `httpAccess` permissions.
+4. Log in with Discord on the [account page](/account/) and create a secret key.
+5. In the plugin's settings choose **Show Secret Key**, paste it in and press **Set SecretKey**.
+
+Each RuneScape account needs its own key. You can have up to 3 per Discord account.
 
 ## Using the plugin
 
@@ -75,7 +80,7 @@ you can meet up in-game.
 
 | Setting | What it does |
 |---|---|
-| Secret key | Identifies you to the server. Copy it to use the plugin on another PC. **Don't share it.** |
+| Secret key | Identifies you to the server. Get or replace it on the [account page](/account/). **Don't share it.** |
 | Reconnect | Retries the connection if the server was unavailable. |
 
 ## Troubleshooting

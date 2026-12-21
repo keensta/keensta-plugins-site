@@ -1,7 +1,7 @@
 ---
 title: "Privacy & Data Usage"
 description: "What data the plugins collect, why, and how to get it deleted."
-lastmod: 2026-12-10
+lastmod: 2026-12-21
 weight: 2
 ---
 
@@ -29,7 +29,17 @@ based in the UK). You can reach me via the [contact page](/contact/).
 
 Data is stored in a PostgreSQL database on a server I run in the UK. Traffic to
 the server goes through Cloudflare, which may process your IP address to protect
-the service from attacks. This website itself sets no cookies and uses no analytics.
+the service from attacks. This website uses no analytics.
+
+## Cookies and Discord login
+
+The [account page](/account/) lets you log in with Discord. Discord tells me your user ID and
+username, I don't ask for your email. Your Discord ID is stored with your keys so you can replace
+them later. Your username is only kept in the login cookie.
+
+Logging in sets two cookies that are needed for it to work: one that lasts up to 10 minutes
+while you're sent to Discord, and one that keeps you logged in for up to 24 hours or until you
+log out. No cookies are set if you don't log in.
 
 ## How long it's kept
 
